@@ -30,40 +30,51 @@ export function HeroSection() {
     { label: "CURRENTLY", value: profile.availability, icon: Briefcase },
   ];
 
+  const nameWords = profile.name.trim().toUpperCase().split(/\s+/).filter(Boolean);
+
   return (
     <section className="relative" aria-labelledby="hero-heading">
       <div className="editorial-grid-2">
         {/* Kolom Kiri - Konten Teks */}
         <div className="editorial-hero-left">
           {/* Label Monospace */}
-          <p className="editorial-label">
+          <p className="editorial-label animate-fade-up">
             SOFTWARE ENGINEER
           </p>
 
-          {/* Nama Bold Uppercase */}
-          <h1 id="hero-heading" className="editorial-heading text-3xl md:text-5xl font-bold tracking-tight uppercase leading-tight text-foreground mb-4">
-            {profile.name.toUpperCase()}
+          {/* Nama — staggered mask reveal on load; aria-label keeps full name for AT/SEO */}
+          <h1 id="hero-heading" aria-label={profile.name.toUpperCase()} className="editorial-heading text-3xl md:text-5xl font-bold tracking-tight uppercase leading-tight text-white mb-4">
+            {nameWords.map((word, i) => (
+              <span key={`${word}-${i}`} aria-hidden="true" className="block overflow-hidden pb-1 -mb-1">
+                <span
+                  className={`animate-hero-line ${i === nameWords.length - 1 ? "text-gradient" : ""}`}
+                  style={{ animationDelay: `${0.08 + i * 0.1}s` }}
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
           </h1>
 
           {/* Role */}
-          <p className="text-lg sm:text-xl text-muted-foreground mb-4 font-medium">
+          <p className="animate-fade-up text-lg sm:text-xl text-muted-foreground mb-4 font-medium" style={{ animationDelay: "0.38s" }}>
             {profile.role}
           </p>
 
           {/* Bio */}
-          <p className="max-w-xl text-base text-muted-foreground mb-8 leading-relaxed">
+          <p className="animate-fade-up max-w-xl text-base text-muted-foreground mb-8 leading-relaxed" style={{ animationDelay: "0.48s" }}>
             {profile.bio}
           </p>
 
           {/* Tombol Aksi */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-            <Link href="/#projects-heading" className="btn-primary">
+          <div className="animate-fade-up flex flex-wrap items-center justify-center lg:justify-start lg:flex-nowrap gap-3 mb-10" style={{ animationDelay: "0.58s" }}>
+            <Link href="/#projects-heading" className="btn-primary shrink-0 whitespace-nowrap">
               <Code className="h-4 w-4" aria-hidden="true" />
               Lihat Proyek
             </Link>
             <button
               onClick={handleCopyEmail}
-              className="btn-secondary"
+              className="btn-secondary shrink-0 whitespace-nowrap"
               aria-label={copied ? "Email disalin" : "Hubungi langsung"}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
@@ -77,7 +88,7 @@ export function HeroSection() {
                 href={profile.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
+                className="btn-secondary shrink-0 whitespace-nowrap"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 WhatsApp
@@ -86,7 +97,7 @@ export function HeroSection() {
           </div>
 
           {/* Tabel Info Ringkas */}
-          <div className="editorial-divider pt-8">
+          <div className="editorial-divider animate-fade-up pt-8" style={{ animationDelay: "0.68s" }}>
             <dl className="space-y-4">
               {infoRows.map((row, index) => (
                 <div key={row.label} className="flex items-center gap-4 border-b border-white/[0.06]/50 pb-4 last:border-0 last:pb-0">
@@ -103,7 +114,7 @@ export function HeroSection() {
           </div>
 
           {/* Sosmed */}
-          <div className="editorial-divider pt-8 flex flex-wrap items-center gap-4">
+          <div className="editorial-divider animate-fade-up pt-8 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.78s" }}>
             <a
               href={profile.github}
               target="_blank"
@@ -143,7 +154,7 @@ export function HeroSection() {
 
         {/* Kolom Kanan - Foto Profil Persegi Besar */}
         <div className="relative flex justify-center lg:pl-8">
-          <div className="relative aspect-square w-full max-w-xs md:max-w-sm mx-auto">
+          <div className="animate-hero-pop relative aspect-square w-full max-w-xs md:max-w-sm mx-auto" style={{ animationDelay: "0.25s" }}>
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-red-600/20 to-red-600/5 blur-2xl" />
             <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-zinc-950 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent" />

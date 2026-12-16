@@ -54,7 +54,7 @@ export function ProfileCard() {
           <table className="w-full border-collapse min-w-[400px]">
             <tbody>
               {infoRows.map((row, index) => (
-                <tr key={row.label} className={index > 0 ? 'border-t border-gray-800' : ''}>
+                <tr key={row.label} className={index > 0 ? 'border-t border-white/[0.06]' : ''}>
                   <th
                     scope="row"
                     className="min-w-[140px] w-auto py-4 pr-4 font-mono text-xs uppercase tracking-wider text-muted-foreground font-medium break-words"
@@ -91,7 +91,7 @@ export function ProfileCard() {
                         <span className="text-foreground">{row.value}</span>
                         <button
                           onClick={handleCopyEmail}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-white/5 hover:text-foreground focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-black"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/5 hover:text-foreground focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950"
                           aria-label={copied ? "Email disalin" : "Salin email"}
                         >
                           {copied ? (
@@ -127,7 +127,7 @@ export function ProfileCard() {
       {copied && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-md border border-green-500/30 bg-gray-950 px-4 py-2 text-sm font-medium text-green-400 shadow-2xl animate-slide-in"
+          className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-md border border-green-500/30 bg-zinc-950 px-4 py-2 text-sm font-medium text-green-400 shadow-2xl animate-slide-in"
         >
           Email disalin ke clipboard
         </div>

@@ -54,7 +54,7 @@ export default function AdminPage() {
           </div>
           <p className="text-muted-foreground">Kelola profil dan proyek Anda.</p>
         </div>
-        <button onClick={() => void handleLogout()} className="rounded-md border border-gray-700 px-4 py-2 text-sm hover:bg-gray-800 whitespace-nowrap">
+        <button onClick={() => void handleLogout()} className="rounded-md border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800 whitespace-nowrap">
           Keluar
         </button>
       </div>

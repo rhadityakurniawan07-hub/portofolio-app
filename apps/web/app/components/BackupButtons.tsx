@@ -52,7 +52,7 @@ export function BackupButtons() {
       <div className="flex items-center gap-2">
         <button
           onClick={handleExport}
-          className="inline-flex items-center gap-2 rounded-md border border-gray-700 bg-transparent px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-gray-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-[#0F172A]"
+          className="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-transparent px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-zinc-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950"
           aria-label="Export backup JSON"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function BackupButtons() {
         </button>
         <button
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-md border border-gray-700 bg-transparent px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-gray-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-[#0F172A]"
+          className="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-transparent px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-zinc-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950"
           aria-label="Import backup JSON"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />

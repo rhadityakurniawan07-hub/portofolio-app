@@ -9,9 +9,9 @@ import { useOwnerStore } from '@/stores/use-owner'
 
 const navItems = [
   { href: '/', label: 'BERANDA' },
-  { href: '/#about-heading', label: 'TENTANG SAYA' },
-  { href: '/#projects-heading', label: 'PROYEK' },
-  { href: '/#kontak', label: 'KONTAK' },
+  { href: '#about-heading', label: 'TENTANG SAYA' },
+  { href: '#projects-heading', label: 'PROYEK' },
+  { href: '#kontak', label: 'KONTAK' },
 ] as const
 
 export function Navbar() {
@@ -30,17 +30,16 @@ export function Navbar() {
   const closeMobile = () => setMobileOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/80 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-lg border-b-white/[0.04]">
       <nav className="container flex h-16 items-center justify-between" aria-label="Main navigation">
-        <Link href="/" onDoubleClick={(e) => { e.preventDefault(); setPinOpen(true) }} className="flex items-center gap-2 font-mono text-xl font-semibold text-primary cursor-pointer" aria-label="Go to homepage">
+        <Link href="/" onDoubleClick={(e) => { e.preventDefault(); setPinOpen(true) }} className="flex items-center gap-2 font-mono text-xl font-semibold text-zinc-200 cursor-pointer" aria-label="Go to homepage">
           rhaditya.me
         </Link>
 
-        {/* Desktop nav links - hanya muncul di layar md ke atas */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-1 sm:gap-3 md:gap-5">
           {ownerMode && (
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-red-600/50 bg-red-600/10 px-2.5 py-1 text-xs font-mono font-medium text-red-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-1 text-[10px] font-mono font-bold text-red-400 tracking-tight">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse-ring" />
               ADMIN
             </span>
           )}
@@ -50,10 +49,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-mono text-sm font-medium uppercase tracking-wider transition-colors ${
+                className={`relative font-mono text-sm font-medium uppercase tracking-wider transition-colors after:absolute after:-bottom-[3px] after:left-0 after:w-0 after:h-1 after:bg-red-600 after:rounded-full after:transition-all ${
                   isActive
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-zinc-100 after:w-[40%] after:bg-red-600'
+                    : 'hover:text-zinc-100 after:w-[40%]'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -63,13 +62,13 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Hamburger button - hanya muncul di mobile */}
+        {/* Hamburger button - only on mobile */}
         <button
           type="button"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+          className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-zinc-400 hover:text-foreground hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
         >
           <span className="sr-only">Menu</span>
           {mobileOpen ? (
@@ -84,23 +83,23 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile menu - drawer + backdrop, hanya muncul di mobile */}
+      {/* Mobile menu - drawer + backdrop, only on mobile */}
       {mobileOpen && (
         <div className="md:hidden">
-          {/* Backdrop - tutup menu saat diklik di luar */}
+          {/* Backdrop - cover when clicked outside */}
           <div
-            className="fixed inset-0 z-40 bg-black/60"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
             onClick={closeMobile}
             aria-hidden="true"
           />
           {/* Drawer - slide from right */}
-          <div className="fixed right-0 top-0 z-50 h-full w-64 max-w-[80%] bg-gray-950 border-l border-gray-800 shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-800 px-4 py-4">
-              <span className="font-mono text-lg font-semibold text-primary">Menu</span>
+          <div className="fixed right-0 top-0 z-50 h-full w-64 max-w-[85%] bg-zinc-950 border-l border-white/[0.06] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-4">
+              <span className="font-mono text-lg font-semibold text-zinc-200">Menu</span>
               <button
                 type="button"
                 onClick={closeMobile}
-                className="rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-gray-800"
+                className="rounded-md p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                 aria-label="Tutup menu"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,8 +109,8 @@ export function Navbar() {
             </div>
             <div className="px-4 py-6 space-y-1">
               {ownerMode && (
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-red-600/50 bg-red-600/10 px-2.5 py-1 text-xs font-mono font-medium text-red-400 mb-4">
-                  <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-1 text-[10px] font-mono font-bold text-red-400 mb-4">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse-ring" />
                   ADMIN
                 </span>
               )}
@@ -122,10 +121,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={closeMobile}
-                    className={`block w-full rounded-md px-3 py-3 text-left font-mono text-sm font-medium uppercase tracking-wider transition-colors ${
+                    className={`block w-full rounded-lg px-3 py-3 text-left font-mono text-sm font-medium uppercase tracking-wider transition-colors ${
                       isActive
-                        ? 'bg-red-600/10 text-primary'
-                        : 'text-muted-foreground hover:bg-gray-800 hover:text-foreground'
+                        ? 'bg-red-500/10 text-red-400 border border-red-500/20'
+                        : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100'
                     }`}
                     aria-current={isActive ? 'page' : undefined}
                   >
@@ -137,8 +136,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-
-      <PinPrompt open={pinOpen} onClose={() => setPinOpen(false)} />
     </header>
   )
 }

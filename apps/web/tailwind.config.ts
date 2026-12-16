@@ -13,12 +13,12 @@ const config: Config = {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         primary: {
-          DEFAULT: '#10b981',
+          DEFAULT: '#dc2626',
           foreground: '#ffffff',
         },
         muted: {
-          DEFAULT: '#374151',
-          foreground: '#9ca3af',
+          DEFAULT: '#3f3f46',
+          foreground: 'var(--muted)',
         },
       },
       fontFamily: {

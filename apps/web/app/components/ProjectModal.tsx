@@ -97,7 +97,7 @@ const save = async () => {
     }
   };
 
-  const field = "w-full rounded-md border border-gray-700 bg-gray-900/50 px-3 py-2.5 text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-black";
+  const field = "w-full rounded-md border border-zinc-700 bg-zinc-900/50 px-3 py-2.5 text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950";
 
   return (
     <Modal

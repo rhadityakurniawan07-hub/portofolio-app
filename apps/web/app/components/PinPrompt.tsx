@@ -35,7 +35,7 @@ export function PinPrompt({ open, onClose }: { open: boolean; onClose: () => voi
         <>
           <button
             onClick={onClose}
-            className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-semibold hover:bg-gray-800"
+            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold hover:bg-zinc-800"
           >
             Batal
           </button>
@@ -61,7 +61,7 @@ export function PinPrompt({ open, onClose }: { open: boolean; onClose: () => voi
         onKeyDown={(e) => {
           if (e.key === "Enter") void submit();
         }}
-        className="mt-2 w-full rounded-lg border border-gray-700 bg-gray-900/50 px-3 py-2.5 text-sm focus:border-primary focus:outline-none"
+        className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-900/50 px-3 py-2.5 text-sm focus:border-primary focus:outline-none"
         placeholder="••••"
       />
       {error && <p className="mt-2 text-sm text-red-400">{error}</p>}

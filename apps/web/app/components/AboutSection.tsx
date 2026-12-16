@@ -21,7 +21,7 @@ export function AboutSection() {
           <div className="editorial-hero-photo">
             <div className="editorial-hero-photo-inner">
               <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-red-600/20 to-red-600/5 blur-2xl" />
-              <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-gray-900 overflow-hidden">
+                <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-zinc-950 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent" />
                 {showPhoto ? (
                   <img

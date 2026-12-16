@@ -18,11 +18,11 @@ export function ContactSection() {
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
           <aside className="lg:pr-8 space-y-8">
-            <div className="border-t border-gray-800 pt-8">
+            <div className="border-t border-white/[0.06] pt-8">
               <h3 className="font-mono text-xs uppercase tracking-wider text-primary mb-4">INFORMASI KONTAK</h3>
               <dl className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-md border border-gray-700 bg-gray-900/50 flex items-center justify-center">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-md border border-zinc-700 bg-zinc-900/50 flex items-center justify-center">
                     <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
                   </div>
                   <div>
@@ -31,7 +31,7 @@ export function ContactSection() {
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-md border border-gray-700 bg-gray-900/50 flex items-center justify-center">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-md border border-zinc-700 bg-zinc-900/50 flex items-center justify-center">
                     <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
                   </div>
                   <div>
@@ -42,7 +42,7 @@ export function ContactSection() {
               </dl>
             </div>
 
-            <div className="border-t border-gray-800 pt-8">
+            <div className="border-t border-white/[0.06] pt-8">
               <h3 className="font-mono text-xs uppercase tracking-wider text-primary mb-4">KANAL & REPOSITORI</h3>
               <div className="flex flex-wrap gap-4">
                 {profile.github && (
@@ -77,9 +77,9 @@ export function ContactSection() {
             <h3 className="font-mono text-xs uppercase tracking-wider text-primary mb-6">KIRIM PESAN</h3>
             <p className="text-muted-foreground mb-6">Untuk kerja sama atau proyek, hubungi langsung lewat email atau WhatsApp.</p>
             <div className="flex flex-col gap-3">
-              <a href={`mailto:${profile.email}`} className="inline-flex items-center justify-center rounded-md border border-gray-700 px-4 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Kirim Email</a>
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center justify-center rounded-md border border-zinc-700 px-4 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Kirim Email</a>
               {profile.whatsapp && (
-                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md border border-gray-700 px-4 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Chat WhatsApp</a>
+                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md border border-zinc-700 px-4 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Chat WhatsApp</a>
               )}
             </div>
           </section>

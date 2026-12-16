@@ -124,16 +124,16 @@ export function ProfileEditPanel() {
     }
   }
 
-  const field = 'w-full rounded-md border border-gray-700 bg-gray-900/50 px-3 py-2.5 text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-black'
+  const field = 'w-full rounded-md border border-zinc-700 bg-zinc-900/50 px-3 py-2.5 text-sm focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950'
 
   return (
     <div className="mb-12">
       <h2 className="mb-4 text-2xl font-bold">Ubah Biodata</h2>
-      <div className="rounded-xl border border-gray-800 bg-gray-950/50 p-6">
+      <div className="rounded-xl border border-white/[0.06] bg-zinc-950/50 p-6">
         <div>
           <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1 block" htmlFor="pe-photo">FOTO PROFIL</label>
           <div className="mt-2 flex items-center gap-4">
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-gray-700 bg-gray-900 text-xl font-bold text-primary/30" aria-hidden="true">
+            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-zinc-700 bg-zinc-900 text-xl font-bold text-primary/30" aria-hidden="true">
               {photoValue ? (
                 <img src={photoValue} alt="" className="h-full w-full object-cover" />
               ) : (
@@ -141,7 +141,7 @@ export function ProfileEditPanel() {
               )}
             </div>
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2">
-              <label htmlFor="pe-photo" className={`inline-flex cursor-pointer items-center gap-2 rounded-md border border-gray-700 bg-transparent px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-gray-800 focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-offset-2 focus-within:ring-offset-black ${photoBusy ? "pointer-events-none opacity-50" : ""}`}>
+              <label htmlFor="pe-photo" className={`inline-flex cursor-pointer items-center gap-2 rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-zinc-800 focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-offset-2 focus-within:ring-offset-black ${photoBusy ? "pointer-events-none opacity-50" : ""}`}>
                 {photoBusy ? "Memproses..." : "Pilih Foto"}
               </label>
               <input ref={fileRef} id="pe-photo" type="file" accept="image/*" disabled={photoBusy} className="sr-only" onChange={async (e) => { const file = e.target.files?.[0]; if (file) { await handlePhotoFile(file) }; e.target.value = "" }} />
@@ -156,7 +156,7 @@ export function ProfileEditPanel() {
         <div>
           <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1 block" htmlFor="pe-about-photo">FOTO TENTANG SAYA</label>
           <div className="mt-2 flex items-center gap-4">
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-gray-700 bg-gray-900 text-xl font-bold text-primary/30" aria-hidden="true">
+            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-zinc-700 bg-zinc-900 text-xl font-bold text-primary/30" aria-hidden="true">
               {aboutPhotoValue ? (
                 <img src={aboutPhotoValue} alt="" className="h-full w-full object-cover" />
               ) : (
@@ -164,7 +164,7 @@ export function ProfileEditPanel() {
               )}
             </div>
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2">
-              <label htmlFor="pe-about-photo" className={`inline-flex cursor-pointer items-center gap-2 rounded-md border border-gray-700 bg-transparent px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-gray-800 focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-offset-2 focus-within:ring-offset-black ${photoBusy ? "pointer-events-none opacity-50" : ""}`}>
+              <label htmlFor="pe-about-photo" className={`inline-flex cursor-pointer items-center gap-2 rounded-md border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-zinc-800 focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-offset-2 focus-within:ring-offset-black ${photoBusy ? "pointer-events-none opacity-50" : ""}`}>
                 {photoBusy ? "Memproses..." : "Pilih Foto"}
               </label>
               <input ref={fileRefAbout} id="pe-about-photo" type="file" accept="image/*" disabled={photoBusy} className="sr-only" onChange={async (e) => { const file = e.target.files?.[0]; if (file) { await handlePhotoFile(file, "aboutPhotoUrl") }; e.target.value = "" }} />

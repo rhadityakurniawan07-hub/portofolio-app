@@ -113,14 +113,14 @@ export function ProjectsSection() {
 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
-            <svg className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input type="search" placeholder="Cari proyek berdasarkan judul atau teknologi (cth: Next.js, CLI)..." value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-lg border border-gray-700 bg-gray-900/50 pl-10 pr-4 py-2.5 text-sm placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" aria-label="Cari proyek" />
+            <svg className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="search" placeholder="Cari proyek berdasarkan judul atau teknologi (cth: Next.js, CLI)..." value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-lg border border-zinc-700 bg-zinc-900/50 pl-10 pr-4 py-2.5 text-sm placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" aria-label="Cari proyek" />
           </div>
           {ownerMode && (<button onClick={() => { setEditingId(null); setModalOpen(true); }} className="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">+ Simpan Proyek Baru</button>)}
         </div>
 
         <div className="mb-6">
-          <button onClick={() => setShowFilters(!showFilters)} className="inline-flex items-center gap-2 rounded-md border border-gray-700 bg-gray-900/50 px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-gray-800 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#0F172A]" aria-expanded={showFilters}>
+          <button onClick={() => setShowFilters(!showFilters)} className="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900/50 px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground transition-colors hover:bg-zinc-800 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-zinc-950" aria-expanded={showFilters}>
             Filter &amp; Urutkan
             {hasActiveFilters && (<span className="inline-flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">{selectedCategories.length + selectedTech.length + (sortBy !== "newest" ? 1 : 0)}</span>)}
           </button>
@@ -132,8 +132,8 @@ export function ProjectsSection() {
               <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Kategori</label>
               <div className="flex flex-wrap gap-2">
                 {(["Online", "CLI Package"] as const).map((cat) => (
-                  <label key={cat} className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${selectedCategories.includes(cat) ? "border-primary bg-primary/10 text-primary" : "border-gray-700 text-muted-foreground hover:border-primary"}`}>
-                    <input type="checkbox" value={cat} checked={selectedCategories.includes(cat)} onChange={(e) => setSelectedCategories((p) => e.target.checked ? [...p, cat] : p.filter((c) => c !== cat))} className="w-4 h-4 rounded border-gray-600 text-primary focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-black" />
+                  <label key={cat} className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${selectedCategories.includes(cat) ? "border-primary bg-primary/10 text-primary" : "border-zinc-700 text-muted-foreground hover:border-primary"}`}>
+                    <input type="checkbox" value={cat} checked={selectedCategories.includes(cat)} onChange={(e) => setSelectedCategories((p) => e.target.checked ? [...p, cat] : p.filter((c) => c !== cat))} className="w-4 h-4 rounded border-gray-600 text-primary focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950" />
                     {cat}
                   </label>
                 ))}
@@ -143,8 +143,8 @@ export function ProjectsSection() {
               <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Teknologi</label>
               <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto pr-2">
                 {allTechStacks.map((tech) => (
-                  <label key={tech} className={`inline-flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1 text-xs font-mono font-medium transition-colors ${selectedTech.includes(tech) ? "border border-primary bg-primary/10 text-primary" : "border border-gray-700 text-gray-300 hover:border-primary"}`}>
-                    <input type="checkbox" value={tech} checked={selectedTech.includes(tech)} onChange={(e) => setSelectedTech((p) => e.target.checked ? [...p, tech] : p.filter((t) => t !== tech))} className="w-3.5 h-3.5 rounded border-gray-600 text-primary focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-black" />
+                  <label key={tech} className={`inline-flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1 text-xs font-mono font-medium transition-colors ${selectedTech.includes(tech) ? "border border-primary bg-primary/10 text-primary" : "border border-zinc-700 text-zinc-300 hover:border-primary"}`}>
+                    <input type="checkbox" value={tech} checked={selectedTech.includes(tech)} onChange={(e) => setSelectedTech((p) => e.target.checked ? [...p, tech] : p.filter((t) => t !== tech))} className="w-3.5 h-3.5 rounded border-gray-600 text-primary focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950" />
                     {tech}
                   </label>
                 ))}
@@ -152,7 +152,7 @@ export function ProjectsSection() {
             </div>
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">Urutkan</label>
-              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="w-full rounded-md border border-gray-700 bg-gray-900/50 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="w-full rounded-md border border-zinc-700 bg-zinc-900/50 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
                 <option value="newest">Terbaru</option>
                 <option value="oldest">Terlama</option>
                 <option value="az">A-Z</option>
@@ -163,7 +163,7 @@ export function ProjectsSection() {
         )}
 
         <div className="mt-6">
-          <div className="rounded-xl border border-gray-800 bg-gray-950/50 p-6">
+          <div className="rounded-xl border border-white/[0.06] bg-zinc-950/50 p-6">
             {visible.length === 0 && <div className="py-10 text-center text-sm text-muted-foreground">{q || selectedCategories.length || selectedTech.length || sortBy !== "newest" ? "Belum ada proyek yang cocok." : "Belum ada proyek."}</div>}
             <div className="space-y-3">
               {visible.map((project) => (

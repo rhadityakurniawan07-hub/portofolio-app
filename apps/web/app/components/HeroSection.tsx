@@ -89,7 +89,7 @@ export function HeroSection() {
           <div className="editorial-divider pt-8">
             <dl className="space-y-4">
               {infoRows.map((row, index) => (
-                <div key={row.label} className="flex items-center gap-4 border-b border-gray-800/50 pb-4 last:border-0 last:pb-0">
+                <div key={row.label} className="flex items-center gap-4 border-b border-white/[0.06]/50 pb-4 last:border-0 last:pb-0">
                   <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground w-24 shrink-0">
                     {row.label}
                   </dt>
@@ -145,7 +145,7 @@ export function HeroSection() {
         <div className="relative flex justify-center lg:pl-8">
           <div className="relative aspect-square w-full max-w-xs md:max-w-sm mx-auto">
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-red-600/20 to-red-600/5 blur-2xl" />
-            <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-gray-900 overflow-hidden">
+            <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-zinc-950 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent" />
               {profile.photoUrl && !imgError ? (
                 <img

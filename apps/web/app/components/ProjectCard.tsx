@@ -5,7 +5,7 @@ import type { Project } from "@/data/profile";
 
 export function ProjectCard({ project, onEdit, onDelete, canManage }: { project: Project; onEdit: () => void; onDelete: () => void; canManage: boolean }) {
   return (
-    <article className="bg-zinc-900/90 border border-white/15 rounded-2xl p-6 transition-colors hover:border-red-500/60">
+    <article className="flex h-full flex-col bg-zinc-900/90 border border-white/15 rounded-2xl p-6 transition-colors hover:border-red-500/60">
       <div>
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex flex-wrap items-center gap-2 text-xs font-mono font-medium tracking-wider">
@@ -53,7 +53,7 @@ export function ProjectCard({ project, onEdit, onDelete, canManage }: { project:
           )}
         </div>
         <p className="line-clamp-3 text-sm text-zinc-300 leading-relaxed mt-2">{project.description}</p>
-        <div className="flex flex-wrap gap-1.5 mt-4">
+        <div className="flex flex-wrap gap-1.5 mt-4 mb-6">
           {project.techStack.map((t) => (
             <span key={t} className="rounded-md border border-white/10 bg-zinc-800 px-2.5 py-1 text-xs font-mono font-medium text-zinc-100">
               {t}
@@ -61,7 +61,7 @@ export function ProjectCard({ project, onEdit, onDelete, canManage }: { project:
           ))}
         </div>
       </div>
-      <div className="mt-6 border-t border-white/10 pt-4">
+      <div className="mt-auto border-t border-white/10 pt-4">
         <Link
           href={`/projects/${project.id}`}
           className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-red-500 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-zinc-950"

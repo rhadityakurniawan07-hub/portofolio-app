@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useProjectsStore } from "@/stores/use-projects";
 import { useOwnerStore } from "@/stores/use-owner";
 import { useToast } from "@/components/Toast";
@@ -26,6 +27,18 @@ export function ProjectsSection() {
   const [selectedTech, setSelectedTech] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"newest" | "oldest" | "az" | "category">("newest");
   const [showFilters, setShowFilters] = useState(false);
+
+  // --- Horizontal carousel (auto-slide) ---
+  const GAP = 24; // gap-6
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  const dragRef = useRef({ down: false, startX: 0, startLeft: 0, moved: 0, captured: false });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [interactPaused, setInteractPaused] = useState(false);
+  const [docHidden, setDocHidden] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [timerReset, setTimerReset] = useState(0);
 
   const allTechStacks = useMemo(
     () => Array.from(new Set(projects.flatMap((p) => p.techStack))).sort(),
@@ -72,6 +85,119 @@ export function ProjectsSection() {
     });
     return result;
   }, [projects, q, selectedCategories, selectedTech, sortBy]);
+
+  const goToIndex = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      const len = visible.length;
+      if (!track || len === 0) return;
+      const normalized = ((index % len) + len) % len;
+      const first = track.children[0] as HTMLElement | undefined;
+      const step = first ? first.offsetWidth + GAP : 0;
+      track.scrollTo({ left: normalized * step, behavior: "smooth" });
+      activeRef.current = normalized;
+      setActiveIndex(normalized);
+      setTimerReset((v) => v + 1); // restart auto-slide countdown after manual nav
+    },
+    [visible.length, GAP]
+  );
+
+  const goBy = (delta: number) => goToIndex(activeRef.current + delta);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(mq.matches);
+    syncMotion();
+    mq.addEventListener("change", syncMotion);
+    return () => mq.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    const syncVisibility = () => setDocHidden(document.hidden);
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
+  // Clamp position when filters/deletion shrink the list
+  useEffect(() => {
+    if (activeRef.current >= visible.length) {
+      activeRef.current = 0;
+      setActiveIndex(0);
+      trackRef.current?.scrollTo({ left: 0 });
+    }
+  }, [visible.length]);
+
+  const autoPaused =
+    hoverPaused || interactPaused || docHidden || reducedMotion || visible.length <= 1;
+
+  useEffect(() => {
+    if (autoPaused) return;
+    const id = setInterval(() => goToIndex(activeRef.current + 1), 4500);
+    return () => clearInterval(id); // cleanup on pause / reset / unmount
+  }, [autoPaused, timerReset, goToIndex]);
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track || visible.length === 0) return;
+    const first = track.children[0] as HTMLElement | undefined;
+    if (!first) return;
+    const step = first.offsetWidth + GAP;
+    if (step <= 0) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const idx =
+      track.scrollLeft >= maxScroll - 2
+        ? visible.length - 1
+        : Math.min(visible.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+    if (idx !== activeRef.current) {
+      activeRef.current = idx;
+      setActiveIndex(idx);
+    }
+  };
+
+  // Drag-to-scroll (mouse only; touch uses native scrolling)
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    setInteractPaused(true);
+    if (e.pointerType !== "mouse") return;
+    const track = trackRef.current;
+    if (!track) return;
+    dragRef.current = { down: true, startX: e.clientX, startLeft: track.scrollLeft, moved: 0, captured: false };
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag.down || !track || e.pointerType !== "mouse") return;
+    const dx = e.clientX - drag.startX;
+    drag.moved = Math.abs(dx);
+    // Capture only after a real drag starts, so plain clicks on card links/buttons still land.
+    if (!drag.captured && drag.moved > 6) {
+      track.setPointerCapture(e.pointerId);
+      drag.captured = true;
+    }
+    track.scrollLeft = drag.startLeft - dx;
+  };
+
+  const endDrag = (e?: ReactPointerEvent<HTMLDivElement>) => {
+    if (e && dragRef.current.captured) {
+      try {
+        trackRef.current?.releasePointerCapture(e.pointerId);
+      } catch {
+        /* already released */
+      }
+    }
+    dragRef.current.down = false;
+    dragRef.current.captured = false;
+    setInteractPaused(false);
+  };
+
+  const onClickCapture = (e: ReactMouseEvent) => {
+    if (dragRef.current.moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragRef.current.moved = 0;
+    }
+  };
 
   const deleteTarget = deleteId != null ? projects.find((p) => p.id === deleteId) : undefined;
   const hasActiveFilters =
@@ -201,18 +327,84 @@ export function ProjectsSection() {
         </div>
       )}
 
-      <div className={visible.length <= 1 ? "mt-6 grid grid-cols-1 gap-6 max-w-2xl mx-auto" : "mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"}>
-        {visible.length === 0 && (
-          <div className="py-10 text-center text-sm text-zinc-400">
-            {q || selectedCategories.length || selectedTech.length || sortBy !== "newest"
-              ? "Belum ada proyek yang cocok."
-              : "Belum ada proyek."}
+      {visible.length === 0 ? (
+        <div className="mt-6 py-10 text-center text-sm text-zinc-400">
+          {q || selectedCategories.length || selectedTech.length || sortBy !== "newest"
+            ? "Belum ada proyek yang cocok."
+            : "Belum ada proyek."}
+        </div>
+      ) : (
+        <>
+          <div className="mt-8 mb-4 flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => goBy(-1)}
+              disabled={visible.length <= 1}
+              aria-label="Proyek sebelumnya"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-zinc-200 transition-colors hover:border-red-500/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <span className="font-mono text-xs text-zinc-400" aria-live="polite">
+              {activeIndex + 1} / {visible.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => goBy(1)}
+              disabled={visible.length <= 1}
+              aria-label="Proyek berikutnya"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-zinc-200 transition-colors hover:border-red-500/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
-        )}
-        {visible.map((project) => (
-          <ProjectCard key={project.id} project={project} onEdit={() => { setEditingId(project.id); setModalOpen(true); }} onDelete={() => { setDeleteId(project.id); }} canManage={ownerMode} />
-        ))}
-      </div>
+
+          <div
+            ref={trackRef}
+            role="region"
+            aria-label="Daftar proyek, geser atau seret untuk melihat lainnya"
+            onScroll={handleScroll}
+            onMouseEnter={() => setHoverPaused(true)}
+            onMouseLeave={() => setHoverPaused(false)}
+            onTouchStart={() => setInteractPaused(true)}
+            onTouchEnd={() => setInteractPaused(false)}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onClickCapture={onClickCapture}
+            className="no-scrollbar flex w-full cursor-grab flex-row flex-nowrap snap-x snap-mandatory items-stretch justify-start gap-6 overflow-x-auto pb-1 touch-pan-x active:cursor-grabbing"
+          >
+            {visible.map((project) => (
+              <div
+                key={project.id}
+                className="w-[85vw] max-w-[340px] shrink-0 snap-start md:w-[400px] md:max-w-[420px]"
+              >
+                <ProjectCard project={project} onEdit={() => { setEditingId(project.id); setModalOpen(true); }} onDelete={() => { setDeleteId(project.id); }} canManage={ownerMode} />
+              </div>
+            ))}
+          </div>
+
+          {visible.length > 1 && (
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {visible.map((project, i) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => goToIndex(i)}
+                  aria-label={`Ke proyek ${i + 1}: ${project.title}`}
+                  aria-current={i === activeIndex ? "true" : undefined}
+                  className={
+                    i === activeIndex
+                      ? "h-2 w-6 rounded-full bg-red-500 transition-all"
+                      : "h-2 w-2 rounded-full bg-zinc-700 transition-all hover:bg-zinc-500"
+                  }
+                />
+              ))}
+            </div>
+          )}
+        </>
+      )}
 
       <ProjectModal open={modalOpen} editingId={editingId} onClose={() => { setModalOpen(false); setEditingId(null); }} />
       <DeleteConfirm open={deleteId != null} title={deleteTarget?.title ?? ""} onCancel={() => setDeleteId(null)} onConfirm={handleDelete} />

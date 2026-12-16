@@ -149,6 +149,15 @@ a {
     background-size: 18px 18px;
   }
 
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .text-gradient {
     @apply bg-gradient-to-r from-red-500 via-red-400 to-rose-300 bg-clip-text text-transparent;
   }

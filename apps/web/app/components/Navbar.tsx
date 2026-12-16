@@ -49,9 +49,10 @@ export function Navbar() {
   const closeMobile = () => setMobileOpen(false)
 
   return (
+    <>
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-lg border-b-white/[0.04]">
       <nav className="container flex h-16 items-center justify-between" aria-label="Main navigation">
-        <Link href="/" onDoubleClick={(e) => { e.preventDefault(); setPinOpen(true) }} className="flex items-center gap-2 font-mono text-xl font-semibold text-zinc-200 cursor-pointer" aria-label="Go to homepage">
+        <Link href="/" onDoubleClick={(e) => { e.preventDefault(); setPinOpen(true) }} className="flex items-center gap-2 font-mono text-xl font-semibold text-zinc-200 cursor-pointer touch-manipulation" aria-label="Go to homepage">
           rhaditya.me
         </Link>
 
@@ -156,5 +157,8 @@ export function Navbar() {
         </div>
       )}
     </header>
+    {/* Outside <header>: its backdrop-blur would become the containing block for the fixed modal */}
+    <PinPrompt open={pinOpen} onClose={() => setPinOpen(false)} />
+    </>
   )
 }

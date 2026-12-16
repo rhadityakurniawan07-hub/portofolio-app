@@ -5,11 +5,16 @@ import type { Project } from "@/data/profile";
 
 export function ProjectCard({ project, onEdit, onDelete, canManage }: { project: Project; onEdit: () => void; onDelete: () => void; canManage: boolean }) {
   return (
-    <article className="relative z-10 bg-zinc-900/70 border border-white/10 rounded-2xl p-8 backdrop-blur-md hover:border-red-500/50 hover:bg-white/[0.05] shadow-sm transition-all duration-300 opacity-1">
-      <div className="p-0 space-y-0">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono font-medium tracking-wider text-zinc-400">
-            TAHUN {project.year} • {project.category}
+    <article className="bg-zinc-900/90 border border-white/15 rounded-2xl p-6 transition-colors hover:border-red-500/60">
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex flex-wrap items-center gap-2 text-xs font-mono font-medium tracking-wider">
+            <span className="text-zinc-300">TAHUN {project.year}</span>
+            {project.category === "Online" ? (
+              <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-400">Online</span>
+            ) : (
+              <span className="text-zinc-300">{project.category}</span>
+            )}
           </span>
           <div className="flex items-center gap-2">
             {canManage && (
@@ -24,24 +29,24 @@ export function ProjectCard({ project, onEdit, onDelete, canManage }: { project:
             )}
             {project.projectUrl && (
               <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-zinc-300 hover:bg-white/5 hover:text-white focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950" aria-label={`Live demo ${project.title}`} title="Live Demo">
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink className="h-5 w-5" aria-hidden="true" />
               </a>
             )}
             {project.githubUrl && (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-zinc-300 hover:bg-white/5 hover:text-white focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-zinc-950" aria-label={`Repository GitHub ${project.title}`} title="GitHub Repository">
-                <Github className="h-4 w-4" aria-hidden="true" />
+                <Github className="h-5 w-5" aria-hidden="true" />
               </a>
             )}
           </div>
         </div>
         <div className="mt-4 space-y-1">
-          <h3 className="text-xl sm:text-lg font-bold text-zinc-50 tracking-tight">{project.title}</h3>
+          <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">{project.title}</h3>
           {project.projectUrl && (
             <a
               href={project.projectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block truncate text-xs text-zinc-400 hover:text-red-400 underline decoration-zinc-600 hover:underline"
+              className="block truncate text-xs text-zinc-300 hover:text-red-400 underline decoration-zinc-600 hover:underline"
             >
               {project.projectUrl.replace(/^https?:\/\//, "")}
             </a>
@@ -50,16 +55,16 @@ export function ProjectCard({ project, onEdit, onDelete, canManage }: { project:
         <p className="line-clamp-3 text-sm text-zinc-300 leading-relaxed mt-2">{project.description}</p>
         <div className="flex flex-wrap gap-1.5 mt-4">
           {project.techStack.map((t) => (
-            <span key={t} className="badge-pill">
+            <span key={t} className="rounded-md border border-white/10 bg-zinc-800 px-2.5 py-1 text-xs font-mono font-medium text-zinc-100">
               {t}
             </span>
           ))}
         </div>
       </div>
-      <div className="mt-auto border-t border-white/[0.06] px-0 py-4">
+      <div className="mt-6 border-t border-white/10 pt-4">
         <Link
           href={`/projects/${project.id}`}
-          className="inline-flex items-center gap-2 rounded-lg bg-red-500 text-white px-5 py-2.5 text-sm font-semibold uppercase tracking-wider shadow-lg shadow-red-500/20 transition-all hover:bg-red-400 hover:-translate-y-0.5 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-zinc-950"
+          className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-red-500 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-zinc-950"
         >
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           Ke Halaman Detail

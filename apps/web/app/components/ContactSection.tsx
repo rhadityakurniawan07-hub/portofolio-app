@@ -8,7 +8,7 @@ export function ContactSection() {
   const profile = useProfileStore((s) => s.profile);
 
   return (
-    <section id="kontak" aria-labelledby="contact-heading">
+    <section id="kontak" className="scroll-mt-28" aria-labelledby="contact-heading">
       <div className="max-w-3xl mx-auto">
         <header className="mb-12 text-center">
           <p className="mb-2 text-xs font-mono uppercase tracking-wider text-primary">HUBUNGI SAYA</p>

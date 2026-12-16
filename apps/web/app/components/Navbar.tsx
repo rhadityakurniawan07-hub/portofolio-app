@@ -19,7 +19,26 @@ export function Navbar() {
   const router = useRouter()
   const [pinOpen, setPinOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [hash, setHash] = useState('')
   const ownerMode = useOwnerStore((s) => s.ownerMode)
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash)
+    syncHash()
+    window.addEventListener('hashchange', syncHash)
+    window.addEventListener('popstate', syncHash)
+    return () => {
+      window.removeEventListener('hashchange', syncHash)
+      window.removeEventListener('popstate', syncHash)
+    }
+  }, [])
+
+  // Nav hrefs are mostly hashes on '/', so pathname alone can never activate them (BERANDA always won).
+  const isItemActive = (href: string) =>
+    href.startsWith('#')
+      ? (pathname === '/' && hash === href) ||
+        (href === '#projects-heading' && pathname.startsWith('/projects'))
+      : pathname === '/' && !hash
 
   useEffect(() => {
     if (ownerMode && pathname !== '/admin') {
@@ -44,7 +63,7 @@ export function Navbar() {
             </span>
           )}
           {navItems.map((item) => {
-            const isActive = pathname === item.href
+            const isActive = isItemActive(item.href)
             return (
               <Link
                 key={item.href}
@@ -115,7 +134,7 @@ export function Navbar() {
                 </span>
               )}
               {navItems.map((item) => {
-                const isActive = pathname === item.href
+                const isActive = isItemActive(item.href)
                 return (
                   <Link
                     key={item.href}

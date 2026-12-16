@@ -198,8 +198,8 @@ a {
   }
 
   .animate-fade-up {
-    opacity: 0;
-    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* No opacity:0 here — if animation is disabled, content must stay visible. Keyframes carry the start state. */
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .delay-100 { animation-delay: 100ms; }

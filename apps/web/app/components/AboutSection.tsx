@@ -48,7 +48,7 @@ export function AboutSection() {
           </p>
 
           {/* Judul */}
-          <h2 id="about-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-4">
+          <h2 id="about-heading" className="scroll-mt-28 text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-4">
             Siapa Saya
           </h2>
 

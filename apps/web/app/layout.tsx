@@ -44,7 +44,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${geistSans.variable} ${geistMono.variable} dark`} suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col bg-background font-sans antialiased grid-bg dot-bg">
+      <body className="flex min-h-screen flex-col bg-background font-sans antialiased">
+        {/* Decorative only: mask in .grid-bg must never sit on <body>, it would fade all content */}
+        <div aria-hidden="true" className="grid-bg pointer-events-none fixed inset-0 -z-10" />
         <ToastProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

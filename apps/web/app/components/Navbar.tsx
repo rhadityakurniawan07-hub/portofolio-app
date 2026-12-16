@@ -49,10 +49,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative font-mono text-sm font-medium uppercase tracking-wider transition-colors after:absolute after:-bottom-[3px] after:left-0 after:w-0 after:h-1 after:bg-red-600 after:rounded-full after:transition-all ${
+                className={`relative font-mono text-sm font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors after:absolute after:-bottom-[3px] after:left-0 after:w-0 after:h-1 after:bg-red-600 after:rounded-full after:transition-all ${
                   isActive
                     ? 'text-zinc-100 after:w-[40%] after:bg-red-600'
-                    : 'hover:text-zinc-100 after:w-[40%]'
+                    : ''
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >

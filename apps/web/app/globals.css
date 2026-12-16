@@ -69,7 +69,7 @@ a {
   }
 
   .badge-pill {
-    @apply inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/70 px-2.5 py-0.5 text-xs font-mono font-medium text-zinc-300;
+    @apply inline-flex items-center rounded-full border border-white/15 bg-zinc-800 px-2.5 py-0.5 text-xs font-mono font-medium text-zinc-200;
   }
 
   .input-field {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { usePathname } from 'next/navigation'
@@ -48,11 +48,25 @@ export function Navbar() {
 
   const closeMobile = () => setMobileOpen(false)
 
+  // Manual double-click: native dblclick is unreliable here (first click soft-navigates home;
+  // touch devices may never fire dblclick). Two clicks within 600ms open the PIN prompt.
+  const lastLogoClickRef = useRef(0)
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    const now = Date.now()
+    if (now - lastLogoClickRef.current < 600) {
+      e.preventDefault()
+      lastLogoClickRef.current = 0
+      setPinOpen(true)
+    } else {
+      lastLogoClickRef.current = now
+    }
+  }
+
   return (
     <>
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-zinc-950/80 backdrop-blur-lg border-b-white/[0.04]">
       <nav className="container flex h-16 items-center justify-between" aria-label="Main navigation">
-        <Link href="/" onDoubleClick={(e) => { e.preventDefault(); setPinOpen(true) }} className="flex items-center gap-2 font-mono text-xl font-semibold text-zinc-200 cursor-pointer touch-manipulation" aria-label="Go to homepage">
+        <Link href="/" onClick={handleLogoClick} className="flex items-center gap-2 font-mono text-xl font-semibold text-zinc-200 cursor-pointer touch-manipulation" aria-label="Go to homepage">
           rhaditya.me
         </Link>
 

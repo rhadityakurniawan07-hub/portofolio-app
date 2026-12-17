@@ -238,6 +238,19 @@ a {
     animation: hero-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  /* Blinking caret for TypewriterText */
+  @keyframes cursor-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: #ef4444;
+    animation: cursor-blink 0.9s steps(2, start) infinite;
+  }
+
   @keyframes pulse-ring {
     0% { transform: scale(1); opacity: 0.7; }
     100% { transform: scale(2.4); opacity: 0; }

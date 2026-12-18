@@ -1,18 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Mail, MessageSquare, Github, Briefcase, Code, Cpu } from "lucide-react";
+import { Briefcase, Code, Cpu, Github, Mail, MessageSquare } from "lucide-react";
 import { useProfileStore } from "@/stores/use-profile";
 
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const profile = useProfileStore((s) => s.profile);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [profile.photoUrl]);
 
   const handleCopyEmail = async () => {
     try {
@@ -24,30 +19,40 @@ export function HeroSection() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const nameWords = profile.name.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const initials = (nameWords.map((w) => w[0]).slice(0, 2).join("") || "MR").toUpperCase();
+  const displayName = profile.name
+    .toLowerCase()
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+  const isAvailable = profile.availabilityStatus === "available";
+
   const infoRows = [
     { label: "FOKUS", value: "Full-Stack Web Development", icon: Cpu },
-    { label: "STACK", value: profile.specializations.slice(0, 3).join(", "), icon: Code },
-    { label: "CURRENTLY", value: profile.availability, icon: Briefcase },
+    { label: "STACK", value: profile.specializations.join(", "), icon: Code },
+    { label: "CURRENTLY", value: profile.availability, icon: Briefcase, status: true },
   ];
 
-  const nameWords = profile.name.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const codeStack = profile.specializations.slice(0, 3);
 
   return (
-    <section className="relative" aria-labelledby="hero-heading">
-      <div className="editorial-grid-2">
+    <section className="relative isolate" aria-labelledby="hero-heading">
+      <div className="pointer-events-none absolute inset-0 -z-10 glow-red" aria-hidden="true" />
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-10">
         {/* Kolom Kiri - Konten Teks */}
-        <div className="editorial-hero-left">
-          {/* Label Monospace */}
-          <p className="editorial-label animate-fade-up">
-            SOFTWARE ENGINEER
-          </p>
+        <div>
+          <p className="eyebrow animate-fade-up">// SOFTWARE ENGINEER</p>
 
-          {/* Nama — staggered mask reveal on load; aria-label keeps full name for AT/SEO */}
-          <h1 id="hero-heading" aria-label={profile.name.toUpperCase()} className="editorial-heading text-3xl md:text-5xl font-bold tracking-tight uppercase leading-tight text-white mb-4">
+          <h1
+            id="hero-heading"
+            aria-label={profile.name.toUpperCase()}
+            className="mt-4 text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl md:text-6xl"
+          >
             {nameWords.map((word, i) => (
               <span key={`${word}-${i}`} aria-hidden="true" className="block overflow-hidden pb-1 -mb-1">
                 <span
-                  className={`animate-hero-line ${i === nameWords.length - 1 ? "text-gradient" : ""}`}
+                  className={`animate-hero-line ${i === nameWords.length - 1 ? "text-red-500" : "text-white"}`}
                   style={{ animationDelay: `${0.08 + i * 0.1}s` }}
                 >
                   {word}
@@ -56,25 +61,22 @@ export function HeroSection() {
             ))}
           </h1>
 
-          {/* Role */}
-          <p className="animate-fade-up text-lg sm:text-xl text-muted-foreground mb-4 font-medium" style={{ animationDelay: "0.38s" }}>
+          <p className="animate-fade-up mt-5 text-lg font-medium text-zinc-200" style={{ animationDelay: "0.38s" }}>
             {profile.role}
           </p>
-
-          {/* Bio */}
-          <p className="animate-fade-up max-w-xl text-base text-muted-foreground mb-8 leading-relaxed" style={{ animationDelay: "0.48s" }}>
+          <p className="animate-fade-up mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base" style={{ animationDelay: "0.48s" }}>
             {profile.bio}
           </p>
 
           {/* Tombol Aksi */}
-          <div className="animate-fade-up flex flex-wrap items-center justify-center lg:justify-start lg:flex-nowrap gap-3 mb-10" style={{ animationDelay: "0.58s" }}>
-            <Link href="/#projects-heading" className="btn-primary shrink-0 whitespace-nowrap">
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.58s" }}>
+            <Link href="#projects-heading" className="btn-primary">
               <Code className="h-4 w-4" aria-hidden="true" />
               Lihat Proyek
             </Link>
             <button
               onClick={handleCopyEmail}
-              className="btn-secondary shrink-0 whitespace-nowrap"
+              className="btn-secondary"
               aria-label={copied ? "Email disalin" : "Hubungi langsung"}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +90,7 @@ export function HeroSection() {
                 href={profile.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary shrink-0 whitespace-nowrap"
+                className="btn-secondary"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 WhatsApp
@@ -96,84 +98,108 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* Tabel Info Ringkas */}
-          <div className="editorial-divider animate-fade-up pt-8" style={{ animationDelay: "0.68s" }}>
-            <dl className="space-y-4">
-              {infoRows.map((row, index) => (
-                <div key={row.label} className="flex items-center gap-4 border-b border-white/[0.06]/50 pb-4 last:border-0 last:pb-0">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground w-24 shrink-0">
-                    {row.label}
-                  </dt>
-                  <dd className="flex items-center gap-2 text-sm text-foreground">
-                    <row.icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Sosmed */}
-          <div className="editorial-divider animate-fade-up pt-8 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.78s" }}>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.301 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 4.425-1.333 7.577-1.234 7.577-1.234.653 1.653.242 3.175.117 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.793.577C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" /></svg>
-              <span className="font-mono text-xs">GitHub</span>
-            </a>
-            {profile.telegram && (
-              <a
-                href={profile.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Telegram"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12l4-4 4 4m0 0l-4 4m4-4H3" /></svg>
-                Telegram
-              </a>
-            )}
-            {profile.whatsapp && (
-              <a
-                href={profile.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                aria-label="WhatsApp"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15 3 13.574 3 12c0-4.418 4.03-8 9-8s9 4.03 9 8v1.028c-3.707.213-6.456.937-7.992 2.546L12 21l-1.75-3.245" /></svg>
-                <span className="font-mono text-xs">WhatsApp</span>
-              </a>
-            )}
-          </div>
+          {/* Meta Info */}
+          <dl className="animate-fade-up mt-10 max-w-md" style={{ animationDelay: "0.68s" }}>
+            {infoRows.map((row) => (
+              <div key={row.label} className="flex items-center gap-4 border-b border-white/10 py-3 last:border-0">
+                <dt className="w-28 shrink-0 font-mono text-xs uppercase tracking-wider text-zinc-500">
+                  {row.label}
+                </dt>
+                <dd className="flex items-center gap-2 text-sm text-zinc-200">
+                  <row.icon className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+                  {row.status && (
+                    <span
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-zinc-500"}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Kolom Kanan - Foto Profil Persegi Besar */}
-        <div className="relative flex justify-center lg:pl-8">
-          <div className="animate-hero-pop relative aspect-square w-full max-w-xs md:max-w-sm mx-auto" style={{ animationDelay: "0.25s" }}>
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-red-600/20 to-red-600/5 blur-2xl" />
-            <div className="relative aspect-square rounded-xl border-2 border-red-600/50 bg-zinc-950 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent" />
-              {profile.photoUrl && !imgError ? (
-                <img
-                  src={profile.photoUrl}
-                  alt={`Foto profil ${profile.name}`}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-7xl lg:text-9xl font-bold text-red-600/20 uppercase font-mono">
-                  {(profile.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("") || "FA").toUpperCase()}
-                </div>
-              )}
+        {/* Kolom Kanan - Kartu Terminal Profil */}
+        <div className="animate-hero-pop w-full" style={{ animationDelay: "0.25s" }}>
+          <div className="overflow-hidden rounded-2xl border border-red-500/20 bg-[#0e0e12] shadow-2xl">
+            {/* Top bar */}
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-500/80" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-yellow-500/80" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500/80" aria-hidden="true" />
+                <span className="ml-2 truncate font-mono text-[11px] text-zinc-500">~/profile/rhaditya.ts</span>
+              </div>
+              <span
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium ${
+                  isAvailable
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                    : "border-zinc-600/40 bg-zinc-800/40 text-zinc-400"
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-zinc-500"}`} aria-hidden="true" />
+                {isAvailable ? "ONLINE" : "OFFLINE"}
+              </span>
             </div>
-            <span className={`absolute bottom-3 right-3 h-4 w-4 rounded-full border-4 border-background ${
-              (profile as { availabilityStatus?: string }).availabilityStatus === "available" ? "bg-green-500" : "bg-gray-500"
-            }`} aria-label={profile.availability} />
+
+            <div className="space-y-5 p-5">
+              {/* Profil ringkas */}
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-red-500/15 font-mono text-sm font-bold text-red-400">
+                  {initials}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">{displayName}</p>
+                  <p className="truncate font-mono text-xs text-zinc-500">@rhaditya · {profile.role}</p>
+                </div>
+              </div>
+
+              {/* Blok kode */}
+              <pre className="overflow-x-auto rounded-lg border border-white/5 bg-black/40 p-4 font-mono text-[12px] leading-relaxed">
+                <code>
+                  <span className="code-keyword">const</span> <span className="text-zinc-200">developer</span> <span className="code-punct">=</span> <span className="code-punct">{"{"}</span>{"\n"}
+                  {"  "}<span className="code-prop">name</span><span className="code-punct">:</span> <span className="code-string">&quot;{displayName}&quot;</span><span className="code-punct">,</span>{"\n"}
+                  {"  "}<span className="code-prop">role</span><span className="code-punct">:</span> <span className="code-string">&quot;{profile.role}&quot;</span><span className="code-punct">,</span>{"\n"}
+                  {"  "}<span className="code-prop">focus</span><span className="code-punct">:</span> <span className="code-punct">[</span><span className="code-string">&quot;Web Apps&quot;</span><span className="code-punct">, </span><span className="code-string">&quot;APIs&quot;</span><span className="code-punct">, </span><span className="code-string">&quot;UI/UX&quot;</span><span className="code-punct">]</span><span className="code-punct">,</span>{"\n"}
+                  {"  "}<span className="code-prop">stack</span><span className="code-punct">:</span> <span className="code-punct">[</span>
+                  {codeStack.map((tech, i) => (
+                    <span key={tech}>
+                      {i > 0 && <span className="code-punct">, </span>}
+                      <span className="code-string">&quot;{tech}&quot;</span>
+                    </span>
+                  ))}
+                  <span className="code-punct">]</span><span className="code-punct">,</span>{"\n"}
+                  {"  "}<span className="code-prop">status</span><span className="code-punct">:</span> <span className="code-string">&quot;{isAvailable ? "Available" : "Unavailable"}&quot;</span>{"\n"}
+                  <span className="code-punct">{"}"}</span>
+                </code>
+              </pre>
+            </div>
+
+            {/* Footer card */}
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 font-mono text-[11px] text-zinc-500">
+              <div className="flex items-center gap-4">
+                {profile.github && (
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  >
+                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                    GitHub
+                  </a>
+                )}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  Email
+                </a>
+              </div>
+              <span>v1.0.0 / 2026</span>
+            </div>
           </div>
         </div>
       </div>
